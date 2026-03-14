@@ -1,10 +1,6 @@
 async function loadStore() {
   const response = await fetch('./categories/tebex-categories.json');
-
-  if (!response.ok) {
-    throw new Error(`Could not load store data (${response.status})`);
-  }
-
+  if (!response.ok) throw new Error(`Could not load store data (${response.status})`);
   return response.json();
 }
 
@@ -33,23 +29,22 @@ function renderStore(data) {
     section.className = 'category-section';
     section.id = categoryId;
 
-    const title = document.createElement('h2');
+    const title = document.createElement('h3');
     title.textContent = category.name;
     section.appendChild(title);
 
     const grid = document.createElement('div');
-    grid.className = 'card-grid';
+    grid.className = 'package-grid';
 
     for (const pkg of category.packages) {
       const fragment = template.content.cloneNode(true);
-      fragment.querySelector('.card__title').textContent = pkg.name;
-      fragment.querySelector('.card__price').textContent = `${pkg.price.toFixed(2)} ${data.currency}`;
-      fragment.querySelector('.card__description').textContent = pkg.description;
+      fragment.querySelector('.package-card__title').textContent = pkg.name;
+      fragment.querySelector('.package-card__price').textContent = `${pkg.price.toFixed(2)} ${data.currency}`;
+      fragment.querySelector('.package-card__description').textContent = pkg.description;
 
-      const cta = fragment.querySelector('.card__cta');
-      cta.dataset.packageName = pkg.name;
+      const cta = fragment.querySelector('.package-card__cta');
       cta.addEventListener('click', () => {
-        alert(`Poveži checkout za paket: ${pkg.name}`);
+        alert(`Poveži Tebex checkout URL za paket: ${pkg.name}`);
       });
 
       grid.appendChild(fragment);

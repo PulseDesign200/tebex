@@ -3,40 +3,112 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tebex Store Template</title>
+    <title>Brunx-style Tebex Store</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <header class="hero">
-      <div class="hero__content">
-        <p class="badge">Tebex Store</p>
-        <h1 id="storeName">Loading store...</h1>
-        <p class="subtitle">
-          Front-end predloga za kategorije, pakete in CTA gumbe. Prilagodi opise,
-          cene in povezave na pravi Tebex checkout.
-        </p>
+    <header class="topbar-wrap">
+      <div class="topbar container">
+        <div class="brand">
+          <div class="brand__logo">👽</div>
+          <span id="storeName">Loading...</span>
+        </div>
+
+        <nav class="menu">
+          <a href="#home" class="menu__item is-active">Home</a>
+          <a href="#packages" class="menu__item">Maps</a>
+          <a href="#packages" class="menu__item">Scripts</a>
+          <a href="#releases" class="menu__item">Subscriptions</a>
+          <a href="#reviews" class="menu__item">Partners</a>
+        </nav>
+
+        <div class="actions">
+          <button class="btn btn--ghost">Discord</button>
+          <button class="btn btn--danger">Basket</button>
+        </div>
+      </div>
+
+      <div class="promo-ticker">
+        <div class="promo-ticker__track">
+          <span>🔔 USE "BRNX20" - For 20% off in your first purchase.</span>
+          <span>🔔 USE "BRNX20" - For 20% off in your first purchase.</span>
+          <span>🔔 USE "BRNX20" - For 20% off in your first purchase.</span>
+          <span>🔔 USE "BRNX20" - For 20% off in your first purchase.</span>
+        </div>
       </div>
     </header>
 
-    <main class="layout">
-      <aside class="sidebar">
-        <h2>Kategorije</h2>
-        <nav id="categoryNav" class="category-nav"></nav>
-      </aside>
+    <main id="home">
+      <section class="hero">
+        <div class="hero__overlay"></div>
+        <div class="container hero__inner">
+          <div class="hero__content">
+            <p class="pill">Buy High-Quality FiveM Maps</p>
+            <h1>Level up your server with amazing maps</h1>
+            <p>
+              Custom Tebex front-end z močnim red/black stilom, animacijami in premium feelingom.
+              JSON podatke lahko še vedno urejaš po kategorijah.
+            </p>
+            <div class="hero__ctas">
+              <button class="btn btn--danger btn--wiggle">🛒 I WANT MY MAPS NOW!</button>
+              <button class="btn btn--ghost btn--wiggle">⭐ EXPLORE SUBSCRIPTIONS</button>
+            </div>
+          </div>
+          <div class="hero__art" aria-label="Hero image placeholder"></div>
+        </div>
+        <div class="hero__forest"></div>
+      </section>
 
-      <section class="content">
+      <section class="features container">
+        <h2 class="section-title">Why our maps stand out</h2>
+        <div class="feature-grid">
+          <article class="feature-card"><h3>Instant Delivery</h3><p>Avtomatska dostava po nakupu na strežnik/račun.</p></article>
+          <article class="feature-card"><h3>Quality Products</h3><p>Originalne datoteke in profesionalna podpora.</p></article>
+          <article class="feature-card"><h3>Easy Installation</h3><p>Preprosti setup koraki + support pri integraciji.</p></article>
+          <article class="feature-card"><h3>Optimized Performance</h3><p>Optimizirano za stabilen RP in FPS.</p></article>
+        </div>
+      </section>
+
+      <section id="packages" class="packages container">
+        <div class="section-head">
+          <h2 class="section-title">Last Releases</h2>
+          <p>Izberi kategorijo in paket.</p>
+        </div>
+
+        <aside class="category-panel">
+          <h3>Kategorije</h3>
+          <nav id="categoryNav" class="category-nav"></nav>
+        </aside>
+
         <div id="packagesRoot" class="packages-root"></div>
+      </section>
+
+      <section id="reviews" class="reviews">
+        <div class="reviews__bg"></div>
+        <div class="container reviews__inner">
+          <div class="reviews__intro">
+            <p class="pill">Reviews</p>
+            <h2 class="section-title">Watch Our Reviews</h2>
+            <p>Dodaj Discord feedback in vouch cards za social proof.</p>
+            <button class="btn btn--ghost btn--wiggle">READ MORE ON DISCORD</button>
+          </div>
+          <div class="reviews__cards">
+            <article class="review-card"><h4>mooole</h4><p>Exelent work :) U are awesome guys!</p><span>★★★★★</span></article>
+            <article class="review-card"><h4>tommytwoshotty</h4><p>Very helpful with all setup issues.</p><span>★★★★★</span></article>
+            <article class="review-card"><h4>trashatmc</h4><p>Wonderful service and very fast response.</p><span>★★★★★</span></article>
+          </div>
+        </div>
       </section>
     </main>
 
     <template id="packageCardTemplate">
-      <article class="card">
-        <div class="card__head">
-          <h3 class="card__title"></h3>
-          <p class="card__price"></p>
+      <article class="package-card">
+        <div class="package-card__head">
+          <h3 class="package-card__title"></h3>
+          <p class="package-card__price"></p>
         </div>
-        <p class="card__description"></p>
-        <button class="card__cta" type="button">Buy now</button>
+        <p class="package-card__description"></p>
+        <button class="btn btn--danger btn--wiggle package-card__cta" type="button">Buy now</button>
       </article>
     </template>
 

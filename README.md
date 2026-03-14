@@ -1,40 +1,36 @@
-# Tebex Store Template (HTML + CSS + JS)
+# Tebex Store Template (red/black animated style)
 
-Ta repozitorij vsebuje **originalno front-end predlogo** za Tebex trgovino:
-- HTML stran,
-- CSS stil,
-- JS render paketov iz JSON datoteke,
-- generator Markdown pregleda paketov.
+Ta verzija ima redesign z močnim red/black videzom, animacijami in hover efekti na gumbih.
 
 ## Datoteke
 
-- `index.html` – glavna storefront stran.
-- `styles.css` – stilizacija kategorij in paketnih kartic.
-- `app.js` – nalaganje `categories/tebex-categories.json` in render na strani.
-- `categories/tebex-categories.json` – kategorije + paketi + cene + opisi.
-- `scripts/generate-tebex-packages.js` – generira `output/packages-preview.md`.
-- `output/packages-preview.md` – primer pregleda paketov.
+- `index.html` – topbar, ticker, hero, feature cards, packages, reviews.
+- `styles.css` – celoten vizual (animacije, hover, responsive).
+- `app.js` – render paketov/kategorij iz JSON.
+- `categories/tebex-categories.json` – source za kategorije in pakete.
+- `scripts/generate-tebex-packages.js` – generator `output/packages-preview.md`.
 
-## Zagon front-enda
-
-Za pravilen `fetch` JSON datoteke uporabi lokalni strežnik (ne odpiraj samo `file://`).
+## Zagon
 
 ```bash
 python3 -m http.server 8080
 ```
 
-Potem odpri:
+Odpri `http://localhost:8080/`.
 
-- `http://localhost:8080/`
+## Priporočene dimenzije slik za ozadje
 
-## Generator pregleda paketov
+Če boš dodal custom hero/section background slike, uporabi:
 
-```bash
-node scripts/generate-tebex-packages.js
-```
+- **Hero background (desktop): 2560 x 1440 px** (16:9)
+- **Hero focus subject safe area:** center-right ~35% širine
+- **Section background (reviews/release): 1920 x 1080 px**
+- **Mobile fallback:** 1080 x 1920 px
+- Format: WebP (kvaliteta ~75-85) ali PNG če rabiš transparentnost
 
-## Prilagoditve
+To pokrije večino monitorjev brez raztegovanja in z dobro ostrino.
 
-1. V `categories/tebex-categories.json` spremeni kategorije/pakete/cene.
-2. V `app.js` na gumb `Buy now` poveži pravi Tebex checkout URL.
-3. Po potrebi vizualno prilagodi `styles.css` (barve, spacing, layout).
+## Opomba
+
+Design je narejen v istem premium vibe stilu (dark + red + glow + card borders + ticker + CTA animacije),
+pripravljen za hitro personalizacijo z lastnimi slikami/logotipom.
