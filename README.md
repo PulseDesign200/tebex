@@ -1,14 +1,17 @@
 # Tebex Store Template (red/black animated style)
 
-Ta verzija ima redesign z močnim red/black videzom, animacijami in hover efekti na gumbih.
+Posodobljena verzija vključuje:
+- boljše premium gumbe,
+- dodane fonte (`Inter` + `Oxanium`),
+- dropdown menije z fade-in animacijo,
+- hero sliko, ki je raztegnjena čez celotno širino sekcije.
 
 ## Datoteke
 
-- `index.html` – topbar, ticker, hero, feature cards, packages, reviews.
-- `styles.css` – celoten vizual (animacije, hover, responsive).
-- `app.js` – render paketov/kategorij iz JSON.
-- `categories/tebex-categories.json` – source za kategorije in pakete.
-- `scripts/generate-tebex-packages.js` – generator `output/packages-preview.md`.
+- `index.html` – navbar, dropdown meniji, hero, kategorije, reviews.
+- `styles.css` – redesign, animacije, hover efekti, font setup.
+- `app.js` – render paketov in kategorij iz JSON.
+- `categories/tebex-categories.json` – source za kategorije/pakete.
 
 ## Zagon
 
@@ -18,19 +21,23 @@ python3 -m http.server 8080
 
 Odpri `http://localhost:8080/`.
 
-## Priporočene dimenzije slik za ozadje
+## Hero slika (full-width)
 
-Če boš dodal custom hero/section background slike, uporabi:
+Hero uporablja CSS spremenljivko `--hero-image` in je nastavljena na `background-size: cover`,
+tako da gre slika **od levega do desnega roba** sekcije.
 
-- **Hero background (desktop): 2560 x 1440 px** (16:9)
-- **Hero focus subject safe area:** center-right ~35% širine
-- **Section background (reviews/release): 1920 x 1080 px**
-- **Mobile fallback:** 1080 x 1920 px
-- Format: WebP (kvaliteta ~75-85) ali PNG če rabiš transparentnost
+V `styles.css` zamenjaj:
 
-To pokrije večino monitorjev brez raztegovanja in z dobro ostrino.
+```css
+--hero-image: url('TVOJA-SLIKA');
+```
 
-## Opomba
+## Priporočene dimenzije slike
 
-Design je narejen v istem premium vibe stilu (dark + red + glow + card borders + ticker + CTA animacije),
-pripravljen za hitro personalizacijo z lastnimi slikami/logotipom.
+Za čim bolj podoben rezultat kot screenshot:
+
+- **Hero desktop:** `2560 x 1200 px` (ultra-wide videz) ali `2560 x 1440 px`
+- **Hero mobile:** `1080 x 1920 px`
+- Fokus glavnega lika daj na **desno stran** slike (cca desna tretjina),
+  ker je na levi tekst + CTA.
+- Format: WebP (75-85 quality) za hitrost nalaganja.
