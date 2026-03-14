@@ -1,0 +1,117 @@
+{
+  "store_name": "Brunx-style RP Store",
+  "currency": "EUR",
+  "categories": [
+    {
+      "name": "Membership",
+      "slug": "membership",
+      "packages": [
+        {
+          "name": "VIP Basic (30 dni)",
+          "price": 9.99,
+          "description": "Osnovni VIP status s kozmetičnimi ugodnostmi.",
+          "commands": [
+            "add_principal identifier.license:{license} group.vip_basic",
+            "giveitem {id} vip_box 1"
+          ]
+        },
+        {
+          "name": "VIP Plus (30 dni)",
+          "price": 19.99,
+          "description": "Razširjen VIP status z dodatnimi spawn bonusi.",
+          "commands": [
+            "add_principal identifier.license:{license} group.vip_plus",
+            "addmoney bank {id} 150000"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Vozila",
+      "slug": "vehicles",
+      "packages": [
+        {
+          "name": "Starter Car Pack",
+          "price": 14.99,
+          "description": "Dve začetni vozili za lažji start.",
+          "commands": [
+            "givevehicle {id} sultan",
+            "givevehicle {id} blista"
+          ]
+        },
+        {
+          "name": "Luxury Car Pack",
+          "price": 29.99,
+          "description": "Premium vozila za roleplay in prestiž.",
+          "commands": [
+            "givevehicle {id} comet2",
+            "givevehicle {id} feltzer2"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Orožja",
+      "slug": "weapons",
+      "packages": [
+        {
+          "name": "Defense Pack",
+          "price": 7.99,
+          "description": "Osnovni obrambni komplet.",
+          "commands": [
+            "giveweapon {id} weapon_pistol 1",
+            "giveammo {id} weapon_pistol 80"
+          ]
+        },
+        {
+          "name": "Tactical Pack",
+          "price": 15.99,
+          "description": "Naprednejša oprema za izkušene igralce.",
+          "commands": [
+            "giveweapon {id} weapon_smg 1",
+            "giveammo {id} weapon_smg 240"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Utility",
+      "slug": "utility",
+      "packages": [
+        {
+          "name": "Character Rename",
+          "price": 4.99,
+          "description": "Enkratna sprememba imena lika.",
+          "commands": [
+            "setrenamecredit {id} 1"
+          ]
+        },
+        {
+          "name": "Priority Queue (30 dni)",
+          "price": 12.99,
+          "description": "Hitrejši vstop na strežnik v času gneče.",
+          "commands": [
+            "add_principal identifier.license:{license} group.queue_priority"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bundles",
+      "slug": "bundles",
+      "packages": [
+        {
+          "name": "Ultimate Starter Bundle",
+          "price": 34.99,
+          "description": "VIP + vozilo + začetni denar + utility bonus.",
+          "commands": [
+            "add_principal identifier.license:{license} group.vip_basic",
+            "givevehicle {id} sultan",
+            "addmoney bank {id} 250000",
+            "setrenamecredit {id} 1"
+          ]
+        }
+      ]
+    }
+  ]
+}

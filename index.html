@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="sl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Brunx-style Tebex Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar-wrap">
+      <div class="topbar container">
+        <div class="brand">
+          <div class="brand__logo">👽</div>
+          <span id="storeName">Loading...</span>
+        </div>
+
+        <nav class="menu" aria-label="Primary">
+          <a href="#home" class="menu__item is-active">🏠 Home</a>
+
+          <div class="menu-dropdown">
+            <button class="menu__item menu__item--button" type="button">🛒 Maps ▾</button>
+            <div class="menu-dropdown__panel">
+              <a href="#packages">Interiors</a>
+              <a href="#packages">Non Interiors</a>
+              <a href="#packages">PVP Maps</a>
+              <a href="#packages">Free</a>
+            </div>
+          </div>
+
+          <div class="menu-dropdown">
+            <button class="menu__item menu__item--button" type="button">🛠 Scripts ▾</button>
+            <div class="menu-dropdown__panel">
+              <a href="#packages">ESX Scripts</a>
+              <a href="#packages">QBCore Scripts</a>
+              <a href="#packages">Standalone</a>
+            </div>
+          </div>
+
+          <a href="#packages" class="menu__item">📦 Subscriptions</a>
+          <a href="#reviews" class="menu__item">🤝 Partners</a>
+        </nav>
+
+        <div class="actions">
+          <button class="btn btn--steel btn--shine">Discord</button>
+          <button class="btn btn--danger btn--shine">Basket</button>
+        </div>
+      </div>
+
+      <div class="promo-ticker">
+        <div class="promo-ticker__track">
+          <span>🔔 USE "BRNX20" - For 20% off in your first purchase.</span>
+          <span>🔔 USE "BRNX20" - For 20% off in your first purchase.</span>
+          <span>🔔 USE "BRNX20" - For 20% off in your first purchase.</span>
+          <span>🔔 USE "BRNX20" - For 20% off in your first purchase.</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <div class="hero__overlay"></div>
+        <div class="container hero__inner">
+          <div class="hero__content">
+            <p class="pill">Buy High-Quality FiveM Maps</p>
+            <h1>Level up your server with amazing maps</h1>
+            <p>
+              Narejeno bolj "dense" in čim bližje referenčnemu stilu: polna hero sekcija,
+              močni gumbi, dropdown meniji s fade-in prikazom in red/black UI.
+            </p>
+            <div class="hero__ctas">
+              <button class="btn btn--danger btn--shine btn--wiggle">🛒 I WANT MY MAPS NOW!</button>
+              <button class="btn btn--steel btn--shine btn--wiggle">⭐ EXPLORE SUBSCRIPTIONS</button>
+            </div>
+          </div>
+        </div>
+        <div class="hero__forest"></div>
+      </section>
+
+      <section id="packages" class="packages container">
+        <div class="section-head">
+          <h2 class="section-title">Last Releases</h2>
+          <p>Izberi kategorijo in paket.</p>
+        </div>
+
+        <aside class="category-panel">
+          <h3>Kategorije</h3>
+          <nav id="categoryNav" class="category-nav"></nav>
+        </aside>
+
+        <div id="packagesRoot" class="packages-root"></div>
+      </section>
+
+      <section id="reviews" class="reviews">
+        <div class="reviews__bg"></div>
+        <div class="container reviews__inner">
+          <div class="reviews__intro">
+            <p class="pill">Reviews</p>
+            <h2 class="section-title">Watch Our Reviews</h2>
+            <p>Dodaj Discord feedback in vouch cards za social proof.</p>
+            <button class="btn btn--steel btn--shine btn--wiggle">READ MORE ON DISCORD</button>
+          </div>
+          <div class="reviews__cards">
+            <article class="review-card"><h4>mooole</h4><p>Exelent work :) U are awesome guys!</p><span>★★★★★</span></article>
+            <article class="review-card"><h4>tommytwoshotty</h4><p>Very helpful with all setup issues.</p><span>★★★★★</span></article>
+            <article class="review-card"><h4>trashatmc</h4><p>Wonderful service and very fast response.</p><span>★★★★★</span></article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <template id="packageCardTemplate">
+      <article class="package-card">
+        <div class="package-card__head">
+          <h3 class="package-card__title"></h3>
+          <p class="package-card__price"></p>
+        </div>
+        <p class="package-card__description"></p>
+        <button class="btn btn--danger btn--shine btn--wiggle package-card__cta" type="button">Buy now</button>
+      </article>
+    </template>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
