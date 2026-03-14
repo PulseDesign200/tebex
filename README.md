@@ -1,33 +1,40 @@
-# Tebex kategorije in predloge paketov
+# Tebex Store Template (HTML + CSS + JS)
 
-Ta repozitorij vsebuje **originalne** predloge za Tebex trgovino (ne kopije iz drugih strani),
-ki jih lahko prilagodiš svojemu strežniku in kategorijam.
+Ta repozitorij vsebuje **originalno front-end predlogo** za Tebex trgovino:
+- HTML stran,
+- CSS stil,
+- JS render paketov iz JSON datoteke,
+- generator Markdown pregleda paketov.
 
-## Kaj je vključeno
+## Datoteke
 
-- `categories/tebex-categories.json` – strukturirane kategorije in paketi.
-- `scripts/generate-tebex-packages.js` – skripta, ki iz JSON predloge izdela Markdown pregled.
-- `output/packages-preview.md` – primer generiranega pregleda paketov.
+- `index.html` – glavna storefront stran.
+- `styles.css` – stilizacija kategorij in paketnih kartic.
+- `app.js` – nalaganje `categories/tebex-categories.json` in render na strani.
+- `categories/tebex-categories.json` – kategorije + paketi + cene + opisi.
+- `scripts/generate-tebex-packages.js` – generira `output/packages-preview.md`.
+- `output/packages-preview.md` – primer pregleda paketov.
 
-## Uporaba
+## Zagon front-enda
+
+Za pravilen `fetch` JSON datoteke uporabi lokalni strežnik (ne odpiraj samo `file://`).
+
+```bash
+python3 -m http.server 8080
+```
+
+Potem odpri:
+
+- `http://localhost:8080/`
+
+## Generator pregleda paketov
 
 ```bash
 node scripts/generate-tebex-packages.js
 ```
 
-Po zagonu dobiš datoteko `output/packages-preview.md`, ki jo lahko uporabiš kot checklisto
-pri ročnem vnosu paketov v Tebex panel.
+## Prilagoditve
 
-## Priporočene kategorije
-
-1. Membership / VIP
-2. Vozila
-3. Orožja
-4. Utility (sloti, preimenovanja, unban)
-5. Bundle paketi
-
-## Naslednji koraki
-
-- zamenjaj cene in opise;
-- nastavi komande, ki se izvedejo po nakupu;
-- dodaj lokalizirane opise (SI/EN), če prodajaš širše.
+1. V `categories/tebex-categories.json` spremeni kategorije/pakete/cene.
+2. V `app.js` na gumb `Buy now` poveži pravi Tebex checkout URL.
+3. Po potrebi vizualno prilagodi `styles.css` (barve, spacing, layout).

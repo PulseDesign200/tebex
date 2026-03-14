@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="sl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tebex Store Template</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__content">
+        <p class="badge">Tebex Store</p>
+        <h1 id="storeName">Loading store...</h1>
+        <p class="subtitle">
+          Front-end predloga za kategorije, pakete in CTA gumbe. Prilagodi opise,
+          cene in povezave na pravi Tebex checkout.
+        </p>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <h2>Kategorije</h2>
+        <nav id="categoryNav" class="category-nav"></nav>
+      </aside>
+
+      <section class="content">
+        <div id="packagesRoot" class="packages-root"></div>
+      </section>
+    </main>
+
+    <template id="packageCardTemplate">
+      <article class="card">
+        <div class="card__head">
+          <h3 class="card__title"></h3>
+          <p class="card__price"></p>
+        </div>
+        <p class="card__description"></p>
+        <button class="card__cta" type="button">Buy now</button>
+      </article>
+    </template>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
