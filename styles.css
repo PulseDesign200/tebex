@@ -10,12 +10,16 @@
   --hero-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=2560&q=80');
 }
 
-* { box-sizing: border-box; }
+* { box-sizing: border-box; font-family: inherit; }
 html, body { margin: 0; }
 body {
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'Press Start 2P', monospace;
   color: var(--text);
   background: radial-gradient(circle at 50% -20%, #2a0f14 0%, var(--bg) 46%);
+}
+
+button, input, select, textarea {
+  font: inherit;
 }
 .container { width: min(var(--maxw), calc(100% - 56px)); margin: 0 auto; }
 
@@ -44,7 +48,7 @@ body {
   border: 1px solid transparent;
   padding: 9px 12px;
   background: transparent;
-  font: 700 1rem/1 'Inter', sans-serif;
+  font: 700 1rem/1 'Press Start 2P', monospace;
   cursor: pointer;
 }
 .menu__item:hover,
@@ -135,7 +139,7 @@ body {
   font-size: clamp(2.5rem, 5.5vw, 4.6rem);
   line-height: 1.02;
   letter-spacing: .4px;
-  font-family: 'Oxanium', sans-serif;
+  font-family: 'Press Start 2P', monospace;
 }
 .hero__content p {
   color: var(--muted);
@@ -166,7 +170,7 @@ body {
   border: 1px solid transparent;
   padding: 12px 18px;
   color: #fff;
-  font: 800 1.03rem/1 'Inter', sans-serif;
+  font: 800 1.03rem/1 'Press Start 2P', monospace;
   cursor: pointer;
   transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
 }
@@ -211,7 +215,7 @@ body {
 .section-head { grid-column: 1 / -1; }
 .section-title {
   margin: 0 0 10px;
-  font-family: 'Oxanium', sans-serif;
+  font-family: 'Press Start 2P', monospace;
   font-weight: 800;
   letter-spacing: .5px;
   font-size: clamp(2rem, 4.2vw, 3.1rem);
@@ -230,7 +234,7 @@ body {
 .category-panel h3 {
   margin: 0 0 12px;
   font-size: 2rem;
-  font-family: 'Oxanium', sans-serif;
+  font-family: 'Press Start 2P', monospace;
 }
 .category-nav { display: grid; gap: 8px; }
 .category-link {
